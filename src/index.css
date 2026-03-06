@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #f5f2ee;
+  --color-ink: #0a0a0a;
+  --color-neon: #c8ff00;
+  --color-neon-dark: #8fb800;
+  --color-muted: #888;
+  --color-border: #e0ddd8;
+  --font-display: "Anton", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --animate-marquee: marquee 18s linear infinite;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+::-webkit-scrollbar {
+  width: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink);
+}
+
+::selection {
+  background: var(--color-neon);
+  color: #000;
+}
+
+/* ── CURSOR ── */
+#cur {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+}
+
+#cur-ball {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  transform: translate(-50%, -50%);
+  transition: width 0.25s, height 0.25s;
+}
+
+#cur.hovered #cur-ball {
+  width: 56px;
+  height: 56px;
+}
+
+#cur-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #000;
+  opacity: 0;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+
+#cur.hovered #cur-label {
+  opacity: 1;
+}
+
+/* ── REVEAL ── */
+.r {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.75s, transform 0.75s;
+}
+
+.r.v {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.r2 {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.75s 0.12s, transform 0.75s 0.12s;
+}
+
+.r2.v {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.r3 {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.75s 0.24s, transform 0.75s 0.24s;
+}
+
+.r3.v {
+  opacity: 1;
+  transform: translateY(0);
+}
